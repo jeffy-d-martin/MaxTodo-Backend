@@ -1,0 +1,34 @@
+server:
+  port: ${X_ZOHO_CATALYST_LISTEN_PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: MaxTodo
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            redirect-uri: ${Re_Direct}
+            scope:
+              - openid
+              - profile
+              - email
+
+jwt:
+  secret: ${JWT_KEY}
+  expiration: 86400000
