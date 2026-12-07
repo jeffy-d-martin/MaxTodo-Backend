@@ -61,12 +61,64 @@ MaxTodo uses a normalized relational schema in **MySQL**, designed to support bo
 
 ![Database Architecture](src/main/resources/assets/db_architecture.png)
 
-## System Architecture
+# Backend Architecture
 
-The following diagram illustrates the high-level
-architecture of the MaxTodo backend
+The following diagram illustrates the high-level architecture of the MaxTodo backend, including authentication, security, application layers, and database interactions.
 
-![Architecture](docs/backend-architecture.md)
+```mermaid
+flowchart TB
+    Client["Frontend Client"]
+
+    subgraph AUTH["Authentication Layer"]
+        Signup["Signup API"]
+        Signin["Signin API"]
+        Google["Google OAuth2 / OIDC"]
+        JWT["JWT Generation"]
+    end
+
+    subgraph SECURITY["Spring Security Layer"]
+        Config["SecurityFilterChain"]
+        Filter["JWT Authentication Filter"]
+        Context["SecurityContextHolder"]
+        Access["Authorization"]
+    end
+
+    subgraph APP["Spring Boot Application"]
+        Controllers["Controller Layer"]
+        Services["Service Layer"]
+        Repositories["Repository Layer"]
+    end
+
+    subgraph DB["Database Layer"]
+        MySQL[("MySQL Database")]
+        Users["Users / Auth Identities"]
+        Categories["Categories"]
+        Tasks["Tasks"]
+    end
+
+    Client --> Signup
+    Client --> Signin
+    Client --> Google
+
+    Signup --> JWT
+    Signin --> JWT
+    Google --> JWT
+    JWT --> Client
+
+    Client --> Config
+    Config --> Filter
+    Filter --> Context
+    Context --> Access
+
+    Access --> Controllers
+    Controllers --> Services
+    Services --> Repositories
+    Repositories --> MySQL
+
+    MySQL --> Users
+    MySQL --> Categories
+    MySQL --> Tasks
+```
 
     MySQL --> Users
     MySQL --> Categories
