@@ -59,4 +59,4 @@
 
 MaxTodo uses a normalized relational schema in **MySQL**, designed to support both local credentials and **OAuth 2.0 (OpenID Connect)** identities while organizing tasks cleanly under user-defined categories.
 
-![Database Architecture](assets/db_architecture.png)
+![Database Architecture](src/main/resources/assets/db_architecture.png)
