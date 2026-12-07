@@ -1,22 +1,71 @@
-# MaxTodo Backend
+# 🚀 MaxTodo Backend
 
-A secure, RESTful backend application built using **Java and Spring Boot**. MaxTodo provides user authentication, Google OAuth2 login, JWT-based authorization, category management, and task management with persistent MySQL storage.
+<h1 align="center">MaxTodo Backend</h1>
+
+<p align="center">
+  A Java Spring Boot REST API focused on Authentication, Authorization, JWT, Google OAuth2, and Spring Security.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-Backend-orange?style=for-the-badge&logo=openjdk" />
+  <img src="https://img.shields.io/badge/Spring_Boot-Framework-6DB33F?style=for-the-badge&logo=springboot" />
+  <img src="https://img.shields.io/badge/Spring_Security-Security-6DB33F?style=for-the-badge&logo=springsecurity" />
+  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/JWT-Authentication-black?style=flat-square&logo=jsonwebtokens" />
+  <img src="https://img.shields.io/badge/OAuth2-Google%20Login-4285F4?style=flat-square&logo=google" />
+  <img src="https://img.shields.io/badge/Deployment-Zoho%20Catalyst-CC0000?style=flat-square" />
+  <img src="https://img.shields.io/badge/Build-Maven-C71A36?style=flat-square&logo=apachemaven" />
+</p>
 
 ---
 
-## 📌 Table of Contents
+## 📖 About the Project
 
-- [Tech Stack & Tools](#-tech-stack--tools)
-- [Backend Architecture](#-backend-architecture)
-- [Core Features](#-core-features)
-- [Authentication & Security](#-authentication--security)
-- [API Documentation](#-api-documentation)
-- [Database Architecture](#-database-architecture)
-- [Project Setup](#-project-setup)
-- [Running the Application](#-running-the-application)
-- [API Testing](#-api-testing)
-- [Deployment](#-deployment)
-- [Author](#-author)
+**MaxTodo** is a backend application developed using Java and Spring Boot to explore and implement authentication and authorization mechanisms in real-world backend development.
+
+The primary objective of this project is to gain practical experience with:
+
+- JWT-based stateless authentication.
+- Google OAuth2 / OpenID Connect authentication.
+- Spring Security configuration and filter chains.
+- Password encryption using BCrypt.
+- Securing REST API endpoints.
+- User-specific data management.
+- Spring Data JPA and MySQL integration.
+- Cloud deployment using Zoho Catalyst AppSail.
+
+The application also provides category and task management functionality.
+
+> 🎯 **Main Learning Objective:** Understanding how authentication, authorization, JWT, OAuth2, and Spring Security work together in a Spring Boot application.
+
+---
+
+## ⚠️ Project Status & Important Disclaimer
+
+<details>
+<summary><b>⚠️ Important: Project limitations and development scope</b></summary>
+
+This project was developed primarily as a **learning and practical implementation project**, with the main focus on understanding JWT, Google OAuth2, and Spring Security.
+
+Please consider the following limitations:
+
+- Most API endpoints are currently implemented to work with expected or valid request data.
+- Comprehensive exception handling has not been implemented across all APIs.
+- Invalid inputs, missing fields, malformed requests, and unexpected scenarios may not always produce properly structured error responses.
+- Request validation and edge-case handling are limited.
+- Some APIs may not handle every possible failure scenario gracefully.
+- This project has not undergone a complete production-level security or reliability review.
+
+**Why are these limitations present?**
+
+The main objective during development was to understand the internal working of JWT authentication, OAuth2 login, Spring Security filters, and authorization rather than building a fully production-hardened application.
+
+**Important:** This project is intended for learning and demonstration purposes. It should not be considered production-ready without additional validation, exception handling, security hardening, and testing.
+
+</details>
 
 ---
 
@@ -24,66 +73,78 @@ A secure, RESTful backend application built using **Java and Spring Boot**. MaxT
 
 ### Backend & Frameworks
 
-- **Spring Boot:** Core Java framework used to build the REST API with embedded Tomcat and streamlined dependency management.
-- **Spring Data JPA (Hibernate):** Handles object-relational mapping (ORM), repository abstractions, and database operations.
-- **Spring Security:** Manages request authentication, authorization, password hashing, custom security filter chains, and security exception handling.
+| Technology | Purpose |
+|---|---|
+| ☕ Java | Primary programming language |
+| 🍃 Spring Boot | Backend application framework |
+| 🔐 Spring Security | Authentication and authorization |
+| 🗃️ Spring Data JPA | Database access and repository abstraction |
+| 🔄 Hibernate | Object-relational mapping |
+| 📦 Maven | Dependency and build management |
 
 ### Authentication & Authorization
 
-- **OAuth 2.0 (OpenID Connect):** Enables third-party single sign-on (SSO) through Google and retrieves user identity claims (`openid`, `profile`, `email`).
-- **JWT (JSON Web Tokens):** Provides stateless, token-based authentication for protected API endpoints using a custom authentication filter.
-- **BCrypt:** Secure password hashing for locally registered user accounts.
+| Technology | Purpose |
+|---|---|
+| 🔑 JWT | Stateless authentication |
+| 🌐 OAuth 2.0 | Google authentication |
+| 🪪 OpenID Connect | User identity verification |
+| 🔒 BCrypt | Password hashing |
 
-### Database & Cloud Deployment
+### Database & Deployment
 
-- **MySQL:** Relational database used to persist user accounts, authentication identities, categories, and tasks.
-- **Zoho Catalyst (AppSail):** Cloud platform used to host and manage the deployed Java backend application, environment variables, and application gateway.
+| Technology | Purpose |
+|---|---|
+| 🐬 MySQL | Relational database |
+| ☁️ Zoho Catalyst AppSail | Backend hosting and deployment |
 
 ### Development & Testing Tools
 
-- **IntelliJ IDEA:** Primary IDE for Java development, Maven builds, and debugging.
-- **Postman:** Used for API testing, validating JWT-protected endpoints, and verifying request/response payloads.
-- **MySQL Workbench:** Used for database inspection, SQL queries, and database management.
-- **Git & GitHub:** Version control and source code management.
+| Tool | Purpose |
+|---|---|
+| 💻 IntelliJ IDEA | Java development |
+| 📮 Postman | REST API testing |
+| 🗄️ MySQL Workbench | Database management |
+| 🐙 Git & GitHub | Version control |
 
 ---
 
 ## 🏗️ Backend Architecture
 
-The following diagram illustrates the high-level architecture of the MaxTodo backend, including authentication, Spring Security, application layers, database interactions, and cloud deployment.
+The following diagram illustrates the high-level architecture of the MaxTodo backend, including authentication, Spring Security, application layers, database interactions, and deployment.
 
 ```mermaid
 flowchart TB
-    Client["Frontend Client"]
+    Client["🌐 Frontend Client"]
 
-    subgraph AUTH["Authentication Layer"]
+    subgraph AUTH["🔐 Authentication Layer"]
         Signup["Signup API"]
         Signin["Signin API"]
         Google["Google OAuth2 / OIDC"]
         JWT["JWT Generation"]
     end
 
-    subgraph SECURITY["Spring Security Layer"]
+    subgraph SECURITY["🛡️ Spring Security Layer"]
         Config["SecurityFilterChain"]
         Filter["JWT Authentication Filter"]
         Context["SecurityContextHolder"]
         Access["Authorization"]
     end
 
-    subgraph APP["Spring Boot Application"]
+    subgraph APP["🍃 Spring Boot Application"]
         Controller["Controller Layer"]
         Service["Service Layer"]
         Repository["Repository Layer"]
     end
 
-    subgraph DB["Database Layer"]
+    subgraph DB["🗄️ Database Layer"]
         MySQL[("MySQL Database")]
         Users["Users / Auth Identities"]
         Categories["Categories"]
         Tasks["Tasks"]
     end
 
-    Catalyst["Zoho Catalyst AppSail"]
+    Catalyst["☁️ Zoho Catalyst AppSail"]
 
     Client --> Signup
     Client --> Signin
@@ -108,113 +169,115 @@ flowchart TB
     MySQL --> Categories
     MySQL --> Tasks
 
-    Catalyst -.->|Hosts| Controller
+    Catalyst -.->|Hosts Application| Controller
 ```
 
-### Application Request Flow
+### 📌 Application Request Flow
 
-The backend follows a layered architecture to separate responsibilities and maintainability.
-
-| Layer | Responsibility |
-|---|---|
-| Controller Layer | Receives HTTP requests and returns API responses. |
-| Service Layer | Handles application business logic. |
-| Repository Layer | Performs database operations through Spring Data JPA. |
-| Database Layer | Stores and manages persistent application data. |
-
-**Typical request execution:**
-
-`Frontend → Spring Security → Controller → Service → Repository → MySQL`
-
----
-
-## ✨ Core Features
-
-### 1. User Authentication
-- User registration and login.
-- Password encryption using BCrypt.
-- JWT token generation and validation.
-- Google OAuth2 / OpenID Connect login.
-
-### 2. Category Management
-- Create new categories.
-- Retrieve categories belonging to the authenticated user.
-- Update existing categories.
-- Delete categories.
-
-### 3. Task Management
-- Create new tasks.
-- Retrieve task information.
-- Update existing tasks.
-- Toggle task completion status.
-- Delete tasks.
-
-### 4. Security
-- JWT-based stateless authentication.
-- Protected API endpoints.
-- Spring Security authorization.
-- Custom JWT authentication filter.
-- User-specific application data access.
+```text
+Frontend Client
+      |
+      v
+Spring Security
+      |
+      v
+JWT Authentication Filter
+      |
+      v
+Security Context
+      |
+      v
+Controller Layer
+      |
+      v
+Service Layer
+      |
+      v
+Repository Layer
+      |
+      v
+MySQL Database
+```
 
 ---
 
-## 🔐 Authentication & Security
+## 🔐 Authentication Architecture
 
-MaxTodo supports two authentication methods.
+MaxTodo implements two authentication approaches.
 
 ### 1. Email & Password Authentication
 
+Users can register and authenticate using their email and password.
+
+**Registration and Login Flow**
+
 ```mermaid
 sequenceDiagram
-    participant User
-    participant API as Spring Boot API
+    actor User
+    participant API as Spring Boot
     participant Security as Spring Security
     participant DB as MySQL
 
     User->>API: POST /api/auth/signup
-    API->>Security: Encode password using BCrypt
+    API->>Security: Encode password (BCrypt)
     Security-->>API: Encoded password
-    API->>DB: Save user
+    API->>DB: Save user details
     DB-->>API: User saved
 
     User->>API: POST /api/auth/signin
     API->>Security: Authenticate credentials
-    Security->>DB: Verify user credentials
+    Security->>DB: Verify user
     DB-->>Security: User details
     Security-->>API: Authentication successful
     API-->>User: JWT Token
 ```
 
-### 2. Google OAuth2 / OpenID Connect Authentication
+### 2. Google OAuth2 / OpenID Connect
+
+Google authentication allows users to authenticate through their Google account.
+
+**Authentication Flow**
 
 ```mermaid
 sequenceDiagram
-    participant User
+    actor User
+    participant App as Spring Boot
     participant Google
-    participant API as Spring Boot API
     participant DB as MySQL
 
-    User->>API: Initiate Google Login
-    API->>Google: Redirect to authorization
-    Google-->>User: Google Login & Consent
+    User->>App: Initiate Google Login
+    App->>Google: Redirect to authorization
+    Google-->>User: Login and consent
     User->>Google: Authenticate
-    Google-->>API: Authorization Response
-    API->>Google: Retrieve identity information
-    Google-->>API: Verified user claims
-    API->>DB: Find or create user identity
-    DB-->>API: User details
-    API-->>User: Application authentication response
+    Google-->>App: Authorization response
+    App->>Google: Retrieve user identity
+    Google-->>App: Verified identity claims
+    App->>DB: Find or create user identity
+    DB-->>App: User information
+    App-->>User: Application authentication response
 ```
 
-### JWT Authorization Flow
+### 3. JWT Authorization Flow
 
-For protected API requests, the client must provide a valid JWT in the Authorization header.
+The application uses a custom JWT authentication filter to authenticate requests to protected endpoints.
+
+```mermaid
+flowchart TD
+    A["Client Sends API Request"] --> B["Authorization Header"]
+    B --> C["JWT Authentication Filter"]
+    C --> D["Extract JWT"]
+    D --> E["Validate JWT"]
+    E --> F["Set Authentication in SecurityContext"]
+    F --> G["Spring Security Authorization"]
+    G --> H["Controller"]
+    H --> I["API Response"]
+```
+
+**Authorization Header Example**
 
 ```http
 Authorization: Bearer <your_jwt_token>
 ```
-
-The custom JWT authentication filter validates the token and establishes the authenticated user in the Spring Security context before the request reaches the protected controller.
 
 ---
 
@@ -222,97 +285,103 @@ The custom JWT authentication filter validates the token and establishes the aut
 
 ### Base URLs
 
-| Environment | Base URL |
+| Environment | URL |
 |---|---|
-| Local | `http://localhost:8080` |
-| Production | `https://maxtodo-backend-50048605494.development.catalystappsail.in` |
+| 🖥️ Local | `http://localhost:8080` |
+| ☁️ Production | `https://maxtodo-backend-50048605494.development.catalystappsail.in` |
 
-> **Important:** All `/api/application/**` endpoints are protected and require a valid JWT token in the Authorization header.
-
-### 1. Public Endpoints
+### 🔓 Public Endpoints
 
 These endpoints do not require JWT authentication.
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/public/total` | Retrieve public application statistics/totals |
-| GET | `/api/public/sucess` | Public health/success check endpoint |
+| GET | `/api/public/sucess` | Public health/success check |
 
-### 2. Authentication Endpoints
+### 🔑 Authentication Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/signup` | Register a new user account |
-| POST | `/api/auth/signin` | Authenticate credentials and issue a JWT |
-| GET | `/oauth2/authorization/google` | Initiate Google OAuth2 / OIDC login |
+| POST | `/api/auth/signup` | Register a new user |
+| POST | `/api/auth/signin` | Authenticate credentials and issue JWT |
+| GET | `/oauth2/authorization/google` | Initiate Google OAuth2 login |
 
-### 3. Category Management (Protected)
+### 📁 Category Management
+
+<badge>Protected APIs</badge>
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/application/create` | Create a new category |
-| GET | `/api/application/categories` | Fetch categories for the authenticated user |
+| GET | `/api/application/categories` | Retrieve user categories |
 | PUT | `/api/application/categories/update` | Update an existing category |
 | DELETE | `/api/application/categories/delete` | Delete a category |
 
-### 4. Task Management (Protected)
+### ✅ Task Management
+
+<badge>Protected APIs</badge>
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/application/taskcreate` | Retrieve task creation metadata / tasks |
 | POST | `/api/application/tasks` | Create a new task |
-| PUT | `/api/application/task/{id}` | Update an existing task by ID |
+| PUT | `/api/application/task/{id}` | Update a task |
 | PATCH | `/api/application/task/{id}/toggle` | Toggle task completion status |
-| DELETE | `/api/application/task/delete/{id}` | Delete a task by ID |
+| DELETE | `/api/application/task/delete/{id}` | Delete a task |
 
-### Authorization Header Example
+> **Note:** The endpoint list reflects the documented API mappings. Refer to the actual controller implementation for exact request payloads and response structures.
 
-For all protected endpoints, include:
+### 🔒 Protected API Request
 
-```http
-Authorization: Bearer your_jwt_token
-Content-Type: application/json
-```
+All `/api/application/**` endpoints require a valid JWT token.
+
+In Postman:
+
+1. Select the required HTTP method.
+2. Enter the endpoint URL.
+3. Open the **Authorization** tab.
+4. Select **Bearer Token**.
+5. Paste your JWT.
+6. Send the request.
 
 ---
 
 ## 🗄️ Database Architecture
 
-MaxTodo uses **MySQL** as its relational database.
+MaxTodo uses MySQL for persistent data storage.
 
-The database is designed to support local user credentials and Google OAuth2 / OpenID Connect identities while organizing tasks under user-defined categories.
+The database supports user accounts, authentication identities, categories, and tasks.
 
 ### Database Diagram
 
-![Database Architecture](src/main/resources/assets/db_architecture.png)
+![MaxTodo Database Architecture](src/main/resources/assets/db_architecture.png)
 
 ### Main Database Components
 
-| Component | Description |
+| Component | Responsibility |
 |---|---|
-| Users | Stores user account information. |
-| Auth Identities | Stores authentication identity information. |
-| Categories | Stores user-defined categories. |
-| Tasks | Stores task information. |
+| Users | Stores user account information |
+| Auth Identities | Stores authentication identity information |
+| Categories | Stores user-defined categories |
+| Tasks | Stores task information |
 
 Spring Data JPA and Hibernate handle entity mapping and database interactions.
 
 ---
 
-## ⚙️ Project Setup
-
-Follow these steps to run the MaxTodo backend locally.
+## ⚙️ Project Setup & Installation
 
 ### Prerequisites
 
-Install the following tools:
+Make sure you have installed:
 
-- Java Development Kit (JDK)
-- Maven
-- MySQL Server
-- IntelliJ IDEA (recommended)
-- Git
-- Postman (for API testing)
+- ☕ JDK
+- 📦 Maven
+- 🐬 MySQL Server
+- 💻 IntelliJ IDEA (recommended)
+- 📮 Postman
+- 🐙 Git
 
 ### 1. Clone the Repository
 
@@ -320,15 +389,13 @@ Install the following tools:
 git clone https://github.com/jeffy-d-martin/MaxTodo-Backend.git
 ```
 
-Navigate to the project directory:
-
 ```bash
 cd MaxTodo-Backend
 ```
 
-### 2. Configure MySQL
+### 2. Create the MySQL Database
 
-Create the application database:
+Open MySQL Workbench or MySQL CLI.
 
 ```sql
 CREATE DATABASE maxtodo;
@@ -342,121 +409,142 @@ SHOW DATABASES;
 
 ### 3. Configure Environment Variables
 
-The application uses environment variables to manage sensitive configuration.
+Set your database password.
 
-Set your database password:
-
-**Windows PowerShell:**
+**Windows PowerShell**
 
 ```powershell
 $env:DB_PASSWORD="your_database_password"
 ```
 
-**Linux / macOS:**
+**Linux / macOS**
 
 ```bash
 export DB_PASSWORD="your_database_password"
 ```
 
-Make sure your `application.yml` references the environment variable instead of hardcoding your database password.
+Ensure your `application.yml` uses the environment variable instead of a hardcoded password.
 
 ### 4. Configure Google OAuth2
 
-To enable Google login:
+To enable Google authentication:
 
-1. Open the Google Cloud Console.
+1. Open Google Cloud Console.
 2. Create or select a Google Cloud project.
 3. Configure the OAuth consent screen.
 4. Create OAuth 2.0 Client Credentials.
-5. Configure the authorized redirect URI to match your Spring Security OAuth2 configuration.
-6. Add the client ID and client secret to your local application configuration using environment variables.
+5. Configure the authorized redirect URI to match your application's OAuth2 configuration.
+6. Add the client ID and client secret through environment variables.
 
-Never commit Google client secrets or database credentials to GitHub.
+**Security precaution:** Never commit client secrets, database passwords, or JWT signing secrets to GitHub.
 
 ---
 
 ## ▶️ Running the Application
 
-### Using Maven
+### Run Using Maven
 
-On Windows:
+**Windows**
 
 ```bash
 mvnw.cmd spring-boot:run
 ```
 
-On Linux / macOS:
+**Linux / macOS**
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Alternatively, build the application:
+### Build the Application
 
 ```bash
 ./mvnw clean package
 ```
 
-Run the generated JAR:
+### Run the Generated JAR
 
 ```bash
 java -jar target/*.jar
 ```
 
-Once the application starts successfully, the local backend will be available at:
+Once the application starts successfully:
 
-`http://localhost:8080`
+```text
+http://localhost:8080
+```
 
 ---
 
 ## 🧪 API Testing
 
-Postman is used to test the REST API endpoints.
+Postman is used to validate API functionality.
 
-Recommended testing sequence:
+### Recommended Testing Sequence
 
-1. Register a new account using the signup endpoint.
-2. Sign in using the registered credentials.
-3. Retrieve the JWT token from the authentication response.
-4. Configure the Bearer Token in Postman.
+1. Register a new account.
+2. Sign in using email and password.
+3. Retrieve the JWT token.
+4. Configure Bearer Token authentication in Postman.
 5. Test category creation and retrieval.
 6. Test task creation and retrieval.
 7. Test task update and completion toggle.
 8. Test task deletion.
 9. Test Google OAuth2 authentication separately.
 
-For protected requests, use:
-
-**Authorization → Bearer Token → Your JWT**
-
 ---
 
 ## ☁️ Deployment
 
-The backend application is deployed using **Zoho Catalyst AppSail**.
+The backend is deployed using **Zoho Catalyst AppSail**.
 
-The deployment platform provides:
+Deployment provides:
 
-- Java backend application hosting.
-- Environment variable configuration.
-- Application deployment and management.
+- Java application hosting.
+- Environment variable management.
+- Cloud application deployment.
 - Production API access.
 
-**Production API:**
+**Production URL:**
 
-https://maxtodo-backend-50048605494.development.catalystappsail.in
+[Open MaxTodo Backend](https://maxtodo-backend-50048605494.development.catalystappsail.in)
+
+---
+
+## 🔮 Future Improvements
+
+The following improvements can be considered as the project evolves:
+
+- [ ] Global exception handling using `@RestControllerAdvice`.
+- [ ] Request validation using Jakarta Bean Validation.
+- [ ] Consistent API error response structure.
+- [ ] Improved HTTP status code handling.
+- [ ] Comprehensive unit and integration testing.
+- [ ] API documentation using Swagger / OpenAPI.
+- [ ] Improved logging and monitoring.
+- [ ] Refresh token implementation, if required.
+- [ ] Production-level security hardening.
 
 ---
 
 ## 👨‍💻 Author
 
-**Jeffy D Martin**
+<p align="center">
+  <b>Jeffy D Martin</b>
+</p>
 
-- GitHub: [jeffy-d-martin](https://github.com/jeffy-d-martin)
-- Project Repository: [MaxTodo Backend](https://github.com/jeffy-d-martin/MaxTodo-Backend)
+<p align="center">
+  <a href="https://github.com/jeffy-d-martin">
+    <img src="https://img.shields.io/badge/GitHub-jeffy--d--martin-181717?style=for-the-badge&logo=github" />
+  </a>
+</p>
 
 ---
 
-## 📄 License
+<p align="center">
+  ⭐ If you find this project useful for learning Spring Boot and Spring Security, feel free to explore the repository!
+</p>
 
-This project is developed for learning and practical application development purposes.
+<p align="center">
+  <b>Built with Java, Spring Boot, and a passion for backend engineering.</b>
+</p>
