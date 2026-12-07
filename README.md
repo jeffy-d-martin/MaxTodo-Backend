@@ -276,7 +276,7 @@ Content-Type: application/json
 MaxTodo uses **MySQL** as its relational database. The database is designed to support local user credentials and Google OAuth 2.0 / OpenID Connect identities while organizing tasks under user-defined categories.
 
 ### Database Diagram
-![Database Architecture](assets/db_architecture.png)
+![Database Architecture](src/main/resources/assets/db_architecture.png)
 
 ### Main Database Components
 | Component | Description |
