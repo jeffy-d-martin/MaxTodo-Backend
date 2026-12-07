@@ -80,13 +80,13 @@ flowchart TB
         Config["SecurityFilterChain"]
         Filter["JWT Authentication Filter"]
         Context["SecurityContextHolder"]
-        Access["Authorization"]
+        Authorization["Authorization"]
     end
 
     subgraph APP["Spring Boot Application"]
-        Controllers["Controller Layer"]
-        Services["Service Layer"]
-        Repositories["Repository Layer"]
+        Controller["Controller Layer"]
+        Service["Service Layer"]
+        Repository["Repository Layer"]
     end
 
     subgraph DB["Database Layer"]
@@ -95,6 +95,8 @@ flowchart TB
         Categories["Categories"]
         Tasks["Tasks"]
     end
+
+    Catalyst["Zoho Catalyst AppSail"]
 
     Client --> Signup
     Client --> Signin
@@ -108,16 +110,18 @@ flowchart TB
     Client --> Config
     Config --> Filter
     Filter --> Context
-    Context --> Access
+    Context --> Authorization
 
-    Access --> Controllers
-    Controllers --> Services
-    Services --> Repositories
-    Repositories --> MySQL
+    Authorization --> Controller
+    Controller --> Service
+    Service --> Repository
+    Repository --> MySQL
 
     MySQL --> Users
     MySQL --> Categories
     MySQL --> Tasks
+
+    Catalyst -. "Hosts" .-> APP
 ```
 
     MySQL --> Users
