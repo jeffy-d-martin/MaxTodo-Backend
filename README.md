@@ -121,7 +121,7 @@ flowchart TB
     MySQL --> Categories
     MySQL --> Tasks
 
-    Catalyst -. "Hosts" .-> APP
+    Catalyst -.->|Hosts| Controller
 ```
 
     MySQL --> Users
